@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Reflektif — Critical Thinking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #D4537E;
+    --rose-light: #FBEAF0;
+    --rose-mid: #ED93B1;
+    --rose-dark: #4B1528;
+    --rose-border: #F4C0D1;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --ink-muted: #7A7A7A;
+    --surface: #FAFAF8;
+    --white: #FFFFFF;
+    --border: #E8E4DF;
+    --border-soft: #F0ECE8;
+    --accent-teal: #1D9E75;
+    --accent-teal-light: #E1F5EE;
+    --accent-amber: #BA7517;
+    --accent-amber-light: #FAEEDA;
+    --sidebar-width: 260px;
+    --max-w: 860px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+  .topbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--rose);
+    letter-spacing: 0.02em;
+  }
+  .topbar-nav { display: flex; gap: 0; }
+  .topbar-nav a {
+    text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-muted);
+    padding: 0 14px;
+    height: 56px; display: flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .topbar-nav a:hover { color: var(--rose); border-color: var(--rose-mid); }
+  .hamburger {
+    display: none; background: none; border: none;
+    cursor: pointer; padding: 8px; color: var(--ink);
+  }
+  .hamburger svg { width: 22px; height: 22px; }
+
+  /* ─── LAYOUT ──────────────────────────────────────── */
+  .layout {
+    display: flex;
+    padding-top: 56px;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    position: fixed; top: 56px; left: 0; bottom: 0;
+    overflow-y: auto;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 2rem 0 2rem;
+    z-index: 50;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-section { margin-bottom: 1.5rem; }
+  .sidebar-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-muted);
+    padding: 0 1.5rem 0.5rem;
+  }
+  .sidebar-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 1.5rem;
+    font-size: 13.5px; font-weight: 400;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar-link:hover, .sidebar-link.active {
+    color: var(--rose);
+    border-left-color: var(--rose);
+    background: var(--rose-light);
+  }
+  .sidebar-num {
+    width: 20px; height: 20px;
+    background: var(--border-soft); border-radius: 50%;
+    font-size: 10px; font-weight: 600; color: var(--ink-muted);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .sidebar-link.active .sidebar-num {
+    background: var(--rose-border); color: var(--rose);
+  }
+
+  .main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 3rem 2rem 5rem;
+    max-width: calc(var(--sidebar-width) + var(--max-w));
+  }
+  .content { max-width: var(--max-w); }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700; line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--rose);
+  }
+  .hero-subtitle {
+    font-size: 15px; color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 2rem;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .meta-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted);
+  }
+  .meta-value { font-size: 14px; font-weight: 500; color: var(--ink); }
+
+  /* ─── SECTION ─────────────────────────────────────── */
+  .section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 80px;
+  }
+  .section-header {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .section-meta { flex: 1; }
+  .section-num {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--ink);
+  }
+  .section-question {
+    font-size: 13px; font-style: italic;
+    color: var(--ink-muted); margin-top: 4px;
+  }
+
+  /* ─── CARD COMPONENTS ──────────────────────────────── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+  .card-body {
+    font-size: 15px; color: var(--ink-soft);
+    line-height: 1.75;
+    white-space: pre-wrap;
+  }
+
+  /* Editable field styling */
+  [contenteditable] {
+    outline: none;
+    border-radius: 6px;
+    transition: background 0.2s, box-shadow 0.2s;
+    min-height: 1em;
+  }
+  [contenteditable]:hover {
+    background: #FFF8F5;
+    box-shadow: inset 0 0 0 1px var(--rose-border);
+  }
+  [contenteditable]:focus {
+    background: #FFF5F0;
+    box-shadow: inset 0 0 0 2px var(--rose-border);
+  }
+  [contenteditable]:empty::before {
+    content: attr(data-placeholder);
+    color: #C0B8B5;
+    font-style: italic;
+  }
+
+  /* ─── QUOTE BLOCK ─────────────────────────────────── */
+  .quote-block {
+    border-left: 4px solid var(--rose-mid);
+    padding: 1rem 1.25rem;
+    background: var(--rose-light);
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .quote-block [contenteditable] {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-style: italic;
+    color: var(--rose-dark);
+    line-height: 1.6;
+  }
+  .quote-author {
+    font-size: 12px; color: var(--rose);
+    margin-top: 6px; font-weight: 500;
+  }
+  .quote-author [contenteditable] {
+    display: inline;
+    font-size: 12px; font-style: normal;
+  }
+
+  /* ─── GRID ────────────────────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  /* ─── INSIGHT CARD ─────────────────────────────────── */
+  .insight-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .insight-icon { font-size: 22px; margin-bottom: 10px; }
+  .insight-title {
+    font-size: 13px; font-weight: 600;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .insight-body {
+    font-size: 13.5px; color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── TAG ─────────────────────────────────────────── */
+  .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.75rem; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px;
+    background: var(--rose-light); border: 1px solid var(--rose-border);
+    border-radius: 100px;
+    font-size: 12.5px; color: var(--rose-dark);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .tag:hover { background: var(--rose-border); }
+  .tag-add {
+    background: var(--surface);
+    border-style: dashed; color: var(--ink-muted);
+    font-style: italic;
+  }
+  .tag-add:hover { background: var(--border-soft); }
+
+  /* ─── TIMELINE ─────────────────────────────────────── */
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute;
+    left: -22px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rose-mid);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px var(--rose-mid);
+  }
+  .timeline-date {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 4px;
+  }
+  .timeline-content {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.6;
+  }
+
+  /* ─── IMAGE GALLERY ────────────────────────────────── */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .gallery-item {
+    aspect-ratio: 4/3;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    position: relative; overflow: hidden;
+  }
+  .gallery-item:hover { border-color: var(--rose-mid); background: var(--rose-light); }
+  .gallery-item svg { width: 28px; height: 28px; color: var(--ink-muted); }
+  .gallery-item:hover svg { color: var(--rose); }
+  .gallery-item span { font-size: 12px; color: var(--ink-muted); text-align: center; line-height: 1.4; }
+  .gallery-item:hover span { color: var(--rose); }
+  .gallery-item img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    display: none;
+  }
+  .gallery-item.has-image img { display: block; }
+  .gallery-item.has-image .gallery-placeholder { display: none; }
+  .gallery-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .gallery-caption {
+    font-size: 12px; color: var(--ink-muted);
+    padding: 4px 8px; text-align: center;
+    min-height: 1.5em;
+  }
+
+  /* Document attach area */
+  .doc-attach {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .doc-attach:hover { border-color: var(--rose-mid); background: var(--rose-light); }
+  .doc-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--accent-amber-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .doc-icon svg { width: 20px; height: 20px; color: var(--accent-amber); }
+  .doc-info { flex: 1; }
+  .doc-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .doc-size { font-size: 12px; color: var(--ink-muted); }
+  .doc-badge {
+    font-size: 11px; font-weight: 600; padding: 4px 10px;
+    background: var(--accent-amber-light); color: var(--accent-amber);
+    border-radius: 100px;
+  }
+
+  /* ─── REFLECTION SCALE ─────────────────────────────── */
+  .scale-container { margin: 1rem 0; }
+  .scale-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--ink-muted); margin-bottom: 6px;
+  }
+  .scale-track {
+    height: 6px; background: var(--border);
+    border-radius: 100px; overflow: hidden;
+  }
+  .scale-fill {
+    height: 100%; background: linear-gradient(90deg, var(--rose-mid), var(--rose));
+    border-radius: 100px; transition: width 0.3s;
+  }
+  .scale-input {
+    width: 100%; margin-top: 8px;
+    accent-color: var(--rose);
+  }
+
+  /* ─── STAT CHIP ─────────────────────────────────────── */
+  .stat-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .stat-chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    min-width: 110px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--rose);
+  }
+  .stat-label {
+    font-size: 11.5px; color: var(--ink-muted); line-height: 1.3;
+  }
+
+  /* ─── PROGRESS ─────────────────────────────────────── */
+  .skill-row { margin-bottom: 0.875rem; }
+  .skill-header {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .skill-pct { font-weight: 600; color: var(--rose); }
+  .skill-bar {
+    height: 5px; background: var(--border);
+    border-radius: 100px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%; background: var(--rose);
+    border-radius: 100px;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  .footer {
+    margin-top: 4rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-style: italic;
+    color: var(--rose); margin-bottom: 6px;
+  }
+  .footer-sub { font-size: 13px; color: var(--ink-muted); }
+
+  /* ─── PRINT BUTTON ─────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px;
+    background: var(--rose); color: var(--white);
+    border: none; border-radius: 8px;
+    font-size: 13.5px; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--rose-dark); }
+  .btn-ghost {
+    background: var(--white);
+    border: 1px solid var(--border); color: var(--ink-soft);
+  }
+  .btn-ghost:hover { background: var(--rose-light); color: var(--rose); border-color: var(--rose-border); }
+
+  /* ─── HELPERS ─────────────────────────────────────── */
+  .divider { height: 1px; background: var(--border-soft); margin: 2rem 0; }
+  .spacer { height: 1rem; }
+  .text-muted { color: var(--ink-muted); }
+  .text-sm { font-size: 14px; }
+  .mt-1 { margin-top: 0.5rem; }
+  .mt-2 { margin-top: 1rem; }
+
+  /* ─── MOBILE ──────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .topbar-nav { display: none; }
+    .hamburger { display: flex; }
+    .sidebar {
+      transform: translateX(-100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .main {
+      margin-left: 0;
+      padding: 1.5rem 1rem 4rem;
+    }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .topbar { padding: 0 1rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-meta { flex-direction: column; gap: 0.75rem; }
+    .stat-row { gap: 0.75rem; }
+  }
+
+  @media print {
+    .topbar, .sidebar, .hamburger { display: none !important; }
+    .main { margin-left: 0; padding: 0; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">Portofolio Reflektif</div>
+  <nav class="topbar-nav">
+    <a href="#nilai">Nilai Aku</a>
+    <a href="#manfaat">Manfaat</a>
+    <a href="#penting">Kenapa Penting</a>
+    <a href="#hambatan">Hambatan</a>
+    <a href="#identitas">Siapa Aku</a>
+    <a href="#lampiran">Lampiran</a>
+  </nav>
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigasi</div>
+      <a href="#hero" class="sidebar-link active" onclick="setActive(this)">
+        <span class="sidebar-num">✦</span> Profil Proyek
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Refleksi Kritis</div>
+      <a href="#nilai" class="sidebar-link" onclick="setActive(this)">
+        <span class="sidebar-num">1</span> Nilai "Aku"?
+      </a>
+      <a href="#manfaat" class="sidebar-link" onclick="setActive(this)">
+        <span class="sidebar-num">2</span> Manfaat bagi "Aku"
+      </a>
+      <a href="#penting" class="sidebar-link" onclick="setActive(this)">
+        <span class="sidebar-num">3</span> Kenapa Penting buat "Aku"?
+      </a>
+      <a href="#hambatan" class="sidebar-link" onclick="setActive(this)">
+        <span class="sidebar-num">4</span> Hambatan bagi "Aku"?
+      </a>
+      <a href="#identitas" class="sidebar-link" onclick="setActive(this)">
+        <span class="sidebar-num">5</span> Aku adalah Aku, tapi siapa "Aku"?
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dokumentasi</div>
+      <a href="#lampiran" class="sidebar-link" onclick="setActive(this)">
+        <span class="sidebar-num">📎</span> Lampiran & Bukti
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="content">
+
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <div class="hero-eyebrow">📋 Portofolio Reflektif · Critical Thinking · Matana University</div>
+        <h1 class="hero-title">
+          Mengapa Rasionalitas Manusia<br>
+          <em>Melemah Saat Jatuh Cinta?</em>
+        </h1>
+        <p class="hero-subtitle">
+          Sebuah refleksi mendalam atas proses berpikir kritis, perjalanan belajar, dan transformasi diri selama mengerjakan proyek penelitian tentang hubungan antara emosi dan rasionalitas manusia.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span class="meta-label">Nama</span>
+            <span class="meta-value" contenteditable="true" data-placeholder="Nama Lengkap Kamu">Nama Anggota 1</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">NIM</span>
+            <span class="meta-value" contenteditable="true" data-placeholder="NIM">20254920000</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Mata Kuliah</span>
+            <span class="meta-value">Critical Thinking</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Dosen</span>
+            <span class="meta-value">Dr. Suhendra</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Semester</span>
+            <span class="meta-value" contenteditable="true" data-placeholder="Semester">Genap 2025/2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: NILAI AKU -->
+      <section class="section" id="nilai">
+        <div class="section-header">
+          <div class="section-icon">💡</div>
+          <div class="section-meta">
+            <div class="section-num">Kriteria 1</div>
+            <h2 class="section-title">Nilai "Aku"?</h2>
+            <p class="section-question">Apa kompetensi dan nilai yang kamu miliki atau kembangkan melalui proyek ini?</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Refleksi Nilai Diri</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Tuliskan di sini: nilai-nilai apa yang kamu temukan dalam dirimu selama mengerjakan proyek ini? Misalnya: kejujuran intelektual, keberanian untuk mempertanyakan asumsi, empati terhadap responden, dll.">
+Melalui proyek ini, saya menemukan bahwa diri saya memiliki rasa ingin tahu yang tinggi terhadap fenomena manusiawi yang kompleks — khususnya bagaimana emosi dan logika berinteraksi dalam kehidupan nyata.
+
+Nilai yang paling saya rasakan berkembang adalah: kemampuan untuk tidak tergesa-gesa dalam mengambil kesimpulan, dan kemauan untuk mendengar perspektif berbeda dari 78 responden yang saya survei.
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="insight-card">
+            <div class="insight-icon">🎯</div>
+            <div class="insight-title" contenteditable="true">Kompetensi Utama</div>
+            <div class="insight-body" contenteditable="true" data-placeholder="Tuliskan kompetensi yang paling berkembang...">Analisis kritis terhadap data survei kuantitatif dan interpretasi temuan secara objektif.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🌱</div>
+            <div class="insight-title" contenteditable="true">Nilai Personal</div>
+            <div class="insight-body" contenteditable="true" data-placeholder="Tuliskan nilai yang kamu sadari...">Keseimbangan antara empati emosional dan ketajaman analitis dalam memahami perilaku manusia.</div>
+          </div>
+          <div class="insight-card">
+            <div class="insight-icon">🔬</div>
+            <div class="insight-title" contenteditable="true">Kemampuan Baru</div>
+            <div class="insight-body" contenteditable="true" data-placeholder="Tuliskan kemampuan baru yang didapat...">Memahami dan menerapkan teori psikologi (Kahneman, Festinger) ke dalam konteks kehidupan sehari-hari.</div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+        <div class="card">
+          <div class="card-label">Peta Kompetensi — Sebelum & Sesudah</div>
+          <div class="skill-row">
+            <div class="skill-header"><span>Berpikir Kritis</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-header"><span>Analisis Data</span><span class="skill-pct">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-header"><span>Kolaborasi Tim</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-header"><span>Komunikasi Ilmiah</span><span class="skill-pct">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
+          </div>
+          <p class="text-sm text-muted mt-2">* Klik pada angka persentase untuk mengedit sesuai penilaian diri kamu.</p>
+        </div>
+
+        <div class="card-label mt-2">Kata Kunci Nilai Diri</div>
+        <div class="tag-group" id="nilai-tags">
+          <span class="tag">Kejujuran Intelektual</span>
+          <span class="tag">Empati</span>
+          <span class="tag">Ketelitian</span>
+          <span class="tag">Objektivitas</span>
+          <span class="tag">Rasa Ingin Tahu</span>
+          <span class="tag tag-add" onclick="addTag('nilai-tags', this)">+ tambah nilai</span>
+        </div>
+      </section>
+
+      <!-- SECTION 2: MANFAAT -->
+      <section class="section" id="manfaat">
+        <div class="section-header">
+          <div class="section-icon">🌟</div>
+          <div class="section-meta">
+            <div class="section-num">Kriteria 2</div>
+            <h2 class="section-title">Apa Manfaat bagi "Aku"?</h2>
+            <p class="section-question">Apa yang kamu peroleh secara personal dan akademik dari proyek ini?</p>
+          </div>
+        </div>
+
+        <div class="quote-block">
+          <div contenteditable="true" data-placeholder="Tuliskan kutipan refleksi paling bermakna yang kamu rasakan dari proyek ini...">
+"Saya tidak menyangka bahwa topik yang terasa 'klise' — cinta dan logika — ternyata membuka wawasan saya tentang betapa kompleksnya proses berpikir manusia."
+          </div>
+          <div class="quote-author">— <span contenteditable="true" data-placeholder="Nama kamu">Nama Anggota</span>, Refleksi Pribadi</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Manfaat Akademik</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Tuliskan manfaat untuk studi dan kemampuan akademikmu...">
+Proyek ini memperdalam pemahaman saya tentang metodologi penelitian survei, cara menyusun instrumen kuesioner yang valid, dan teknik interpretasi data statistik deskriptif secara bermakna — bukan sekadar membaca angka.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Manfaat Personal</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Tuliskan manfaat untuk kehidupan pribadimu...">
+Secara personal, saya menjadi lebih sadar akan bias kognitif saya sendiri. Saya mulai mengenali kapan saya sedang menggunakan "Sistem 1" (intuitif-emosional) dan kapan harus beralih ke "Sistem 2" (analitis-logis) dalam membuat keputusan.
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-chip">
+            <div class="stat-num" contenteditable="true">78</div>
+            <div class="stat-label">Responden disurvei</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-num" contenteditable="true">5</div>
+            <div class="stat-label">Anggota tim kolaborasi</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-num" contenteditable="true">89.7%</div>
+            <div class="stat-label">Responden sadari pentingnya rasionalitas</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-num" contenteditable="true">6</div>
+            <div class="stat-label">Bab laporan diselesaikan</div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="card-label">Perjalanan Belajar (Timeline)</div>
+          <div class="timeline mt-2">
+            <div class="timeline-item">
+              <div class="timeline-date" contenteditable="true">Minggu 1–2</div>
+              <div class="timeline-content" contenteditable="true" data-placeholder="Ceritakan proses awal...">Menentukan topik dan merumuskan pertanyaan penelitian. Awalnya kami berdebat antara memilih topik teknologi atau hubungan manusia — akhirnya memilih yang paling dekat dengan kehidupan mahasiswa.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" contenteditable="true">Minggu 3–5</div>
+              <div class="timeline-content" contenteditable="true" data-placeholder="Ceritakan proses tengah...">Menyusun dan menyebarkan kuesioner via Google Form. Mendapatkan 78 responden dalam seminggu — di sinilah saya belajar bahwa data nyata bisa sangat berbeda dari ekspektasi.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" contenteditable="true">Minggu 6–8</div>
+              <div class="timeline-content" contenteditable="true" data-placeholder="Ceritakan proses akhir...">Analisis data, menulis laporan akhir, dan membuat produk kreatif. Proses paling melelahkan sekaligus paling memuaskan — melihat temuan menjadi narasi yang koheren.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date" contenteditable="true">Presentasi Final</div>
+              <div class="timeline-content" contenteditable="true" data-placeholder="Refleksi setelah presentasi...">Mempresentasikan temuan kepada dosen dan rekan. Momen ini mengajarkan saya pentingnya mengkomunikasikan data secara efektif, bukan hanya menganalisisnya.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: KENAPA PENTING -->
+      <section class="section" id="penting">
+        <div class="section-header">
+          <div class="section-icon">🔍</div>
+          <div class="section-meta">
+            <div class="section-num">Kriteria 3</div>
+            <h2 class="section-title">Kenapa Penting buat "Aku"?</h2>
+            <p class="section-question">Mengapa topik dan pengalaman proyek ini relevan dengan dirimu, tujuanmu, dan duniamu?</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Relevansi Personal</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Mengapa topik ini penting secara personal bagi kamu? Kaitkan dengan pengalaman hidupmu, cita-cita, atau nilai yang kamu pegang...">
+Topik ini penting bagi saya karena sebagai mahasiswa yang sedang berada di usia 20-an — usia di mana hubungan interpersonal sangat mempengaruhi keputusan hidup — memahami bagaimana emosi bekerja dalam otak adalah bekal yang sangat praktis.
+
+Mengetahui bahwa "tidak rasional saat jatuh cinta" bukan sekadar kelemahan, melainkan respons biologis yang dapat dijelaskan secara ilmiah, mengubah cara saya melihat diri sendiri dan orang lain.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Relevansi untuk Karier/Studi</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Bagaimana ini relevan untuk masa depanmu?">
+Kemampuan berpikir kritis yang diasah melalui proyek ini — mengidentifikasi bias, mengevaluasi argumen, membedakan fakta dari opini — adalah skill yang dibutuhkan di hampir semua bidang karier.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Relevansi untuk Masyarakat</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Apa dampaknya bagi lingkungan sekitarmu?">
+Temuan penelitian ini dapat membantu masyarakat — terutama generasi muda — untuk lebih memahami toxic relationship dari perspektif ilmiah, bukan hanya emosional.
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-block">
+          <div contenteditable="true" data-placeholder="Tuliskan mengapa proyek ini bermakna dalam kata-katamu sendiri...">
+"Cinta yang hanya berlandaskan perasaan tidak selalu menghasilkan kebahagiaan. Seseorang tidak hanya dipanggil untuk mencintai dengan segenap hati, tetapi juga dengan segenap akal budi."
+          </div>
+          <div class="quote-author">— Insight dari Laporan Proyek</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Pertanyaan Kritis yang Tersisa</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Setelah proyek ini, pertanyaan apa yang masih terus kamu pikirkan? Apa yang masih ingin kamu teliti lebih lanjut?">
+Setelah proyek ini, saya masih bertanya-tanya: apakah seseorang yang terlatih berpikir kritis benar-benar lebih mampu membuat keputusan rasional dalam hubungan? Atau apakah rasionalitas dan cinta memang dua sistem yang berjalan terpisah di otak manusia?
+
+Ini membuat saya ingin mempelajari lebih lanjut tentang neurosains emosi dan pengambilan keputusan.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: HAMBATAN -->
+      <section class="section" id="hambatan">
+        <div class="section-header">
+          <div class="section-icon">⚡</div>
+          <div class="section-meta">
+            <div class="section-num">Kriteria 4</div>
+            <h2 class="section-title">Apa Hambatan bagi "Aku"?</h2>
+            <p class="section-question">Tantangan apa yang kamu hadapi, dan bagaimana kamu mengatasinya?</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Hambatan Utama yang Dihadapi</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Ceritakan hambatan nyata yang kamu hadapi selama proyek — bisa internal (dari dalam diri) maupun eksternal (lingkungan, tim, teknis)...">
+Hambatan terbesar yang saya hadapi adalah konflik antara keinginan untuk menyajikan data secara objektif dan kecenderungan untuk menginterpretasikan data sesuai dengan "ekspektasi" saya sendiri.
+
+Saya menyadari bahwa saya pun tidak kebal dari bias konfirmasi (confirmation bias) yang justru kami teliti dalam laporan ini — ironi yang mengajarkan banyak hal.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="border-left: 3px solid #F09595;">
+            <div class="card-label" style="color: #A32D2D;">Hambatan Internal</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Hambatan dari dalam diri...">
+• Prokrastinasi saat harus mulai menulis analisis mendalam
+• Rasa tidak percaya diri ketika harus menginterpretasikan data statistik
+• Kesulitan memisahkan opini pribadi dari temuan objektif penelitian
+            </div>
+          </div>
+          <div class="card" style="border-left: 3px solid #FAC775;">
+            <div class="card-label" style="color: #854F0B;">Hambatan Eksternal</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Hambatan dari luar...">
+• Koordinasi jadwal dengan 4 anggota tim yang berbeda kesibukan
+• Jumlah responden awal tidak mencapai target, harus diperluas
+• Menemukan literatur ilmiah yang relevan dan dapat diakses secara bebas
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Bagaimana Aku Mengatasinya?</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Ceritakan strategi dan solusi yang kamu gunakan untuk melewati hambatan tersebut...">
+Untuk mengatasi bias dalam interpretasi data, saya mulai membiasakan diri untuk selalu bertanya: "Apakah data ini benar-benar mendukung kesimpulan ini, atau aku hanya mau kesimpulan ini benar?"
+
+Untuk hambatan koordinasi tim, kami membuat jadwal mingguan di Google Calendar dan membagi tugas dengan jelas berdasarkan kekuatan masing-masing anggota.
+
+Hambatan terbesar justru menjadi pelajaran terbesar: ketidaknyamanan dalam proses adalah tanda bahwa saya sedang benar-benar belajar.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Pelajaran dari Hambatan</div>
+          <div class="tag-group" id="hambatan-tags">
+            <span class="tag">Adaptabilitas</span>
+            <span class="tag">Manajemen Waktu</span>
+            <span class="tag">Ketahanan Mental</span>
+            <span class="tag">Kolaborasi Efektif</span>
+            <span class="tag">Kesadaran Bias Diri</span>
+            <span class="tag tag-add" onclick="addTag('hambatan-tags', this)">+ tambah pelajaran</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SIAPA AKU -->
+      <section class="section" id="identitas">
+        <div class="section-header">
+          <div class="section-icon">🪞</div>
+          <div class="section-meta">
+            <div class="section-num">Kriteria 5</div>
+            <h2 class="section-title">Aku adalah Aku, tapi siapa "Aku"?</h2>
+            <p class="section-question">Setelah semua ini, siapakah kamu? Bagaimana proyek ini membentuk atau mengubah identitasmu sebagai pemikir, pelajar, dan manusia?</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Pernyataan Identitas Diri</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Tuliskan pernyataan identitas yang jujur dan mendalam tentang dirimu setelah menjalani proyek ini. Siapakah kamu? Apa yang berubah? Apa yang tetap sama?">
+Saya adalah seseorang yang percaya bahwa pikiran yang baik harus selalu diuji — termasuk pikiran tentang diri sendiri.
+
+Proyek ini mengajarkan saya bahwa berpikir kritis bukan berarti menghilangkan emosi, melainkan belajar untuk tidak membiarkan emosi mengambil alih kendali tanpa kita sadari. Saya masih orang yang sama — dengan semua rasa ingin tahu, kekhawatiran, dan semangat belajar — tetapi kini dengan satu lapis kesadaran lebih: bahwa menjadi rasional dan menjadi manusiawi bukan dua hal yang berlawanan.
+          </div>
+        </div>
+
+        <div class="quote-block">
+          <div contenteditable="true" data-placeholder="Tuliskan satu kalimat yang merangkum siapa dirimu setelah proyek ini...">
+"Aku adalah seseorang yang sedang belajar bahwa pertanyaan terbaik yang bisa kutanyakan bukanlah tentang orang lain — melainkan tentang cara berpikirku sendiri."
+          </div>
+          <div class="quote-author">— Refleksi Pribadi, <span contenteditable="true" data-placeholder="Nama kamu">Nama Anggota</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-label">Aku sebagai Pemikir (Thinker)</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Bagaimana cara berpikirmu berubah?">
+Saya kini lebih sering menahan diri sebelum menyimpulkan sesuatu. Saya belajar bahwa "tidak tahu" adalah titik awal yang jujur — bukan kelemahan.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Aku sebagai Pelajar (Learner)</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Bagaimana pendekatanmu belajar berubah?">
+Saya menyadari bahwa belajar paling dalam terjadi ketika saya tidak nyaman. Zona ketidaknyamanan adalah ruang tumbuh yang sesungguhnya.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Aku sebagai Anggota Tim</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Bagaimana pengalamanmu berkolaborasi?">
+Saya belajar bahwa tim yang baik bukan yang selalu setuju, melainkan yang bisa berbeda pendapat tanpa kehilangan rasa hormat satu sama lain.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">Aku sebagai Manusia</div>
+            <div class="card-body" contenteditable="true" data-placeholder="Apa yang paling fundamental berubah dalam dirimu?">
+Proyek tentang cinta dan rasionalitas ini, ironisnya, membuat saya lebih memahami dan menerima diri sendiri — termasuk sisi emosional yang selama ini saya anggap sebagai "lawan" dari berpikir kritis.
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="card-label">Komitmen ke Depan</div>
+          <div class="card-body" contenteditable="true" data-placeholder="Apa komitmen konkret yang ingin kamu bawa dari proyek ini ke depan?">
+Setelah proyek ini, saya berkomitmen untuk:
+
+1. Selalu mempertanyakan asumsi saya sendiri sebelum mempertanyakan asumsi orang lain.
+2. Terus membaca literatur psikologi dan kognitif untuk memperdalam pemahaman tentang perilaku manusia.
+3. Menerapkan berpikir kritis bukan hanya di akademik, tetapi juga dalam keputusan-keputusan pribadi sehari-hari.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION LAMPIRAN -->
+      <section class="section" id="lampiran">
+        <div class="section-header">
+          <div class="section-icon">📁</div>
+          <div class="section-meta">
+            <div class="section-num">Dokumentasi</div>
+            <h2 class="section-title">Lampiran & Bukti Proyek</h2>
+            <p class="section-question">Dokumentasikan bukti nyata perjalanan dan hasil proyekmu di sini.</p>
+          </div>
+        </div>
+
+        <!-- DOCUMENT ATTACHMENTS -->
+        <div class="card-label">Dokumen Proyek</div>
+        <div class="mt-1">
+          <div class="doc-attach">
+            <div class="doc-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+              </svg>
+            </div>
+            <div class="doc-info">
+              <div class="doc-name" contenteditable="true">Laporan Akhir Critical Thinking — Rasionalitas & Cinta.docx</div>
+              <div class="doc-size" contenteditable="true">Dokumen utama · Ganti dengan link atau upload file kamu</div>
+            </div>
+            <span class="doc-badge">Laporan</span>
+          </div>
+
+          <div class="doc-attach">
+            <div class="doc-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75.125V5.625m0 12.75v-1.5m0 1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m0 0h-1.5m1.5 0a1.125 1.125 0 0 0 1.125-1.125M21 5.625V18.375m0 0c0 .621-.504 1.125-1.125 1.125m0-15.75H3.375m17.25 0a1.125 1.125 0 0 1 1.125 1.125M3.375 5.625c0-.621.504-1.125 1.125-1.125h15.75c.621 0 1.125.504 1.125 1.125m-17.25 0V18"/>
+              </svg>
+            </div>
+            <div class="doc-info">
+              <div class="doc-name" contenteditable="true">Google Form Kuesioner — Data Responden.xlsx</div>
+              <div class="doc-size" contenteditable="true">Data survei · 78 responden · Ganti dengan link sheet kamu</div>
+            </div>
+            <span class="doc-badge">Data</span>
+          </div>
+
+          <div class="doc-attach">
+            <div class="doc-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75.125V5.625m0 12.75v-1.5m0 1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m0 0h-1.5m1.5 0a1.125 1.125 0 0 0 1.125-1.125M21 5.625V18.375m0 0c0 .621-.504 1.125-1.125 1.125m0-15.75H3.375m17.25 0a1.125 1.125 0 0 1 1.125 1.125M3.375 5.625c0-.621.504-1.125 1.125-1.125h15.75c.621 0 1.125.504 1.125 1.125m-17.25 0V18"/>
+              </svg>
+            </div>
+            <div class="doc-info">
+              <div class="doc-name" contenteditable="true">Presentasi / Slide Produk Kreatif.pptx</div>
+              <div class="doc-size" contenteditable="true">Produk kreatif · Ganti dengan link atau file kamu</div>
+            </div>
+            <span class="doc-badge">Presentasi</span>
+          </div>
+
+          <div class="doc-attach" style="border-style: dashed; border-color: var(--border);" onclick="this.querySelector('.doc-name').focus()">
+            <div class="doc-icon" style="background: var(--border-soft);">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+              </svg>
+            </div>
+            <div class="doc-info">
+              <div class="doc-name text-muted" contenteditable="true" data-placeholder="Nama dokumen tambahan...">Tambah dokumen lain di sini...</div>
+              <div class="doc-size text-muted" contenteditable="true" data-placeholder="Deskripsi singkat...">Deskripsi atau link dokumen</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE GALLERY -->
+        <div class="spacer"></div>
+        <div class="card-label">Galeri Foto & Dokumentasi Visual</div>
+        <p class="text-sm text-muted mt-1">Tambahkan foto kegiatan, tangkapan layar survei, grafik hasil, presentasi, dll. (klik untuk mengganti gambar)</p>
+
+        <div class="gallery mt-2">
+
+          <!-- Slot 1 -->
+          <div>
+            <div class="gallery-item" onclick="uploadImage(this)">
+              <div class="gallery-placeholder">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
+                </svg>
+                <span>Foto Kegiatan Tim<br><small>Klik untuk unggah</small></span>
+              </div>
+              <img src="" alt="">
+            </div>
+            <div class="gallery-caption" contenteditable="true" data-placeholder="Keterangan foto...">Sesi diskusi tim</div>
+          </div>
+
+          <!-- Slot 2 -->
+          <div>
+            <div class="gallery-item" onclick="uploadImage(this)">
+              <div class="gallery-placeholder">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+                </svg>
+                <span>Grafik Data Survei<br><small>Klik untuk unggah</small></span>
+              </div>
+              <img src="" alt="">
+            </div>
+            <div class="gallery-caption" contenteditable="true" data-placeholder="Keterangan foto...">Hasil visualisasi data kuesioner</div>
+          </div>
+
+          <!-- Slot 3 -->
+          <div>
+            <div class="gallery-item" onclick="uploadImage(this)">
+              <div class="gallery-placeholder">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
+                </svg>
+                <span>Presentasi Final<br><small>Klik untuk unggah</small></span>
+              </div>
+              <img src="" alt="">
+            </div>
+            <div class="gallery-caption" contenteditable="true" data-placeholder="Keterangan foto...">Saat presentasi di depan dosen</div>
+          </div>
+
+          <!-- Slot 4 -->
+          <div>
+            <div class="gallery-item" onclick="uploadImage(this)">
+              <div class="gallery-placeholder">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"/>
+                </svg>
+                <span>Proses Riset<br><small>Klik untuk unggah</small></span>
+              </div>
+              <img src="" alt="">
+            </div>
+            <div class="gallery-caption" contenteditable="true" data-placeholder="Keterangan foto...">Proses pengumpulan data & literatur</div>
+          </div>
+
+          <!-- Slot 5 -->
+          <div>
+            <div class="gallery-item" onclick="uploadImage(this)">
+              <div class="gallery-placeholder">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+                </svg>
+                <span>Foto Tim / Individu<br><small>Klik untuk unggah</small></span>
+              </div>
+              <img src="" alt="">
+            </div>
+            <div class="gallery-caption" contenteditable="true" data-placeholder="Keterangan foto...">Foto anggota tim / profil</div>
+          </div>
+
+          <!-- Slot 6 – tambahan -->
+          <div>
+            <div class="gallery-item" onclick="uploadImage(this)" style="border-style: dashed; opacity: 0.6;">
+              <div class="gallery-placeholder">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+                <span>Tambah foto lain<br><small>Klik untuk unggah</small></span>
+              </div>
+              <img src="" alt="">
+            </div>
+            <div class="gallery-caption" contenteditable="true" data-placeholder="Keterangan foto...">Keterangan bebas</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="footer-title">"Berpikir kritis dimulai dari keberanian untuk jujur pada diri sendiri."</div>
+        <div class="footer-sub">Portofolio Reflektif · Critical Thinking · Matana University · 2025/2026</div>
+        <div style="margin-top: 1.5rem; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+          <button class="btn btn-ghost" onclick="exportHTML()">💾 Simpan sebagai HTML</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Hidden file input for image upload -->
+<input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+
+<script>
+let currentGalleryItem = null;
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function setActive(link) {
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  link.classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function uploadImage(item) {
+  currentGalleryItem = item;
+  document.getElementById('imageInput').click();
+}
+
+function handleImageUpload(event) {
+  const file = event.target.files[0];
+  if (!file || !currentGalleryItem) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = currentGalleryItem.querySelector('img');
+    img.src = e.target.result;
+    img.alt = file.name;
+    currentGalleryItem.classList.add('has-image');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function addTag(containerId, addBtn) {
+  const name = prompt('Masukkan teks tag baru:');
+  if (!name || !name.trim()) return;
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.textContent = name.trim();
+  const container = document.getElementById(containerId);
+  container.insertBefore(tag, addBtn);
+}
+
+function exportHTML() {
+  const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'portofolio_reflektif.html';
+  a.click();
+}
+
+document.addEventListener('click', function(e) {
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !e.target.closest('.hamburger')) {
+    sidebar.classList.remove('open');
+  }
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.sidebar-link[href="#${id}"]`);
+      if (link) {
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.section[id]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
